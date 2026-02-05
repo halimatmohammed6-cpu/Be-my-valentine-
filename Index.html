@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Game Request for Ahmed</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3, #007bff, #28a745);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        #card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            border: 5px solid #ff0055;
+            max-width: 400px;
+            position: relative;
+        }
+        h1 { color: #d63384; font-size: 2.2rem; text-shadow: 2px 2px #ffccd5; }
+        .nickname { color: #007bff; font-weight: bold; }
+        .emoji-row { font-size: 2rem; margin: 10px 0; }
+        .buttons { display: flex; gap: 15px; justify-content: center; margin-top: 25px; }
+        button {
+            padding: 15px 25px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        #yesBtn { background: #28a745; color: white; }
+        #noBtn { background: #dc3545; color: white; position: absolute; }
+        #success { display: none; }
+        .trophy { width: 150px; }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="ask">
+            <div class="emoji-row">⚽ 🎱 🏆 🎱 ⚽</div>
+            <h1>Hey <span class="nickname">Ahmed</span>!</h1>
+            <p style="font-size: 1.2rem;">You're the <b>Top Seed</b> in my heart and the <b>8-ball</b> of my eye! 😉</p>
+            <p style="font-size: 1.4rem; color: #ff0055;"><b>Will you be my Valentine?</b></p>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="win()">GOAL! (Yes)</button>
+                <button id="noBtn" onmouseover="moveNo()">Miss</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHp1eXU0OHp1eXU0OHp1eXU0OHp1eXU0OHp1eXU0OHp1eXU0OHp1eXU0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKVUn7iM8FMEU24/giphy.gif" alt="Celebration" class="trophy">
+            <h1 style="color: #28a745;">CHAMPION! 🏆</h1>
+            <p>Ahmed, we're the perfect team. See you on the 14th! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function win() {
+            document.getElementById('ask').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.background = "#28a745"; // Green for the win!
+            confetti();
+        }
+    </script>
+</body>
+</html>
